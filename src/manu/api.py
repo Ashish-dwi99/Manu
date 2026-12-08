@@ -27,6 +27,7 @@ from manu.doc_intel import grammars
 from manu.documents import DocumentError, DocumentStore
 from manu.law import default_bail, limitation, s479
 from manu.law.offences import OFFENCES
+from manu.orchestrator.overview import court_overview
 from manu.research import ResearchLadder, check_citations, default_research_ladder
 from manu.watcher import CourtWatcher
 
@@ -119,6 +120,10 @@ def create_app(
     @app.get("/api/health")
     def health() -> dict:
         return {"ok": True, "cases": len(store.all()), "offence_rows": len(OFFENCES)}
+
+    @app.get("/api/court/overview")
+    def court_view(on: str | None = None) -> dict:
+        return court_overview(as_of(on))
 
     @app.get("/api/diary/day")
     def diary_day(on: str | None = None) -> dict:

@@ -31,6 +31,7 @@ add a CNR and Manu gives you everything the record holds. Nobody switches modes.
 | **Drafts to send** | Morning cause list message and client updates (7 and 2 days before a hearing), edited, copied or opened in WhatsApp by you. Manu never sends |
 | **Research** | Search judgments, check citations, read by paragraph, rely on a paragraph for the case. Indian Kanoon (`MANU_INDIANKANOON_TOKEN`) is a lead; a firm library (`MANU_JUDGMENTS_DIR`) is licensed; the demo library is fictional |
 | **Drafting** | Adjournment and regular bail applications filled from the record, each paragraph sourced, asking for what only you know; .docx |
+| **Court view** (draft, demo data) | The court-side seat: each listed hearing with what every entity it depends on has reported, a T-72h readiness gate, and statutory clocks. See `docs/court-orchestrator/` |
 | **Source panel** | Every line on a case carries a numbered source. Clicking it opens the order or page at those words, highlighted, with whether the words are really there. Papers, list of dates (.docx) and timeline live in the same panel |
 
 The interface follows the Chotu workspace (root): floating sheets on a hatched ground,
