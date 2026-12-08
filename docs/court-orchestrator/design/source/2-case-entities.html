@@ -1,0 +1,75 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:G;src:url(f/geist.woff2);font-weight:100 900}
+@font-face{font-family:GM;src:url(f/mono.woff2);font-weight:100 900}
+:root{--sheet:#fcfcfc;--sheet2:#f6f6f7;--ink:#17181b;--soft:rgba(23,24,27,.66);--faint:rgba(23,24,27,.44);--line:rgba(23,24,27,.08);--line2:rgba(23,24,27,.15);
+--ok:#2f7d57;--wait:#a86d12;--late:#c2412d;--okb:#e6f2ec;--waitb:#f7efdc;--lateb:#f8e6e2;--sel:#17181b}
+*{box-sizing:border-box;margin:0}
+body{font:13px/1.4 G,system-ui;color:var(--ink);background:#ececee repeating-linear-gradient(-45deg,transparent 0 3px,rgba(0,0,0,.035) 3px 4px);padding:14px;width:1440px;height:900px;overflow:hidden}
+body.phone{width:390px;height:844px;padding:8px}
+.app{display:grid;grid-template-columns:268px 1fr;gap:14px;height:100%}
+.rail,.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:18px}
+.rail{padding:14px;display:flex;flex-direction:column;gap:2px}
+.logo{font-weight:700;font-size:18px;padding:2px 8px 12px}
+.nav{padding:8px 10px;border-radius:9px;display:flex;justify-content:space-between;color:var(--soft)}
+.nav.on{background:#ececee;color:var(--ink)}
+.nav b{font-weight:400;color:var(--faint)}
+.eyebrow{font:500 10px GM;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:14px 10px 6px}
+.sheet{padding:26px 32px;overflow:hidden;position:relative}
+h1{font:600 26px/1.15 G;letter-spacing:-.02em}
+.sub{color:var(--soft);margin-top:4px}
+.mono{font-family:GM;font-size:11px;color:var(--faint)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+.seg{display:flex;gap:2px;background:#ececee;border-radius:9px;padding:2px}
+.seg span{padding:5px 12px;border-radius:7px;color:var(--soft)}.seg .on{background:var(--sheet);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+/* status marks: shape + colour, never colour alone */
+.m{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}
+.m.ok{background:var(--ok)}
+.m.wait{background:var(--wait);border-radius:2px;transform:rotate(45deg) scale(.85)}
+.m.late{background:var(--late);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}
+.m.none{border:1.5px dashed var(--faint);background:transparent}
+.m.na{width:10px;height:2px;background:var(--line2);border-radius:0;vertical-align:3px}
+.t-ok{color:var(--ok)}.t-wait{color:var(--wait)}.t-late{color:var(--late)}.t-none{color:var(--faint)}
+table{width:100%;border-collapse:collapse}
+th{font:500 10px GM;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);text-align:left;padding:0 6px 8px;font-weight:500}
+td{padding:11px 6px;border-top:1px solid var(--line);vertical-align:middle}
+tr.hl td{background:var(--sheet2)}
+td.c,th.c{text-align:center;width:46px}
+.strip{display:flex;gap:6px}
+.pill{font:500 10px GM;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:#ececee;color:var(--soft);margin-left:6px}
+.pill.late{background:var(--lateb);color:var(--late)}.pill.wait{background:var(--waitb);color:var(--wait)}.pill.ok{background:var(--okb);color:var(--ok)}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--sheet)}
+.card.late{border-color:rgba(194,65,45,.35)}.card.wait{border-color:rgba(168,109,18,.3)}
+.card h3{font:600 13px G;display:flex;justify-content:space-between;align-items:center}
+.card .who{color:var(--soft);margin-top:3px}
+.card .asof{margin-top:8px;display:flex;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.legend{display:flex;gap:16px;color:var(--soft);font-size:12px}
+.btn{border:1px solid var(--line2);border-radius:9px;padding:6px 12px;background:var(--sheet);display:inline-block}
+.btn.dk{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row{display:grid;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.tag{font:500 10px GM;color:var(--faint)}
+.cap{font:500 10px GM;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:20px 0 8px}
+.panel{position:absolute;right:0;top:0;bottom:0;width:380px;background:var(--sheet);border-left:1px solid var(--line2);padding:26px 24px;box-shadow:-12px 0 30px rgba(0,0,0,.06)}
+.field{border:1px solid var(--line2);border-radius:9px;padding:9px 12px;margin-top:6px;display:flex;justify-content:space-between;color:var(--soft)}
+.field.v{color:var(--ink)}
+.chip{border:1px solid var(--line2);border-radius:20px;padding:5px 12px;display:inline-block;margin:0 6px 6px 0}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bar{height:6px;background:#ececee;border-radius:4px;overflow:hidden}.bar i{display:block;height:100%}
+.tl{border-left:1px solid var(--line2);margin-left:5px}
+.tl .e{position:relative;padding:0 0 16px 20px}
+.tl .e .m{position:absolute;left:-6px;top:3px;background:var(--sheet)}
+.tl .e .m.ok{background:var(--ok)}.tl .e .m.wait{background:var(--wait)}.tl .e .m.late{background:var(--late)}
+</style><body class=""><div class="app"><div class="rail"><div class="logo">manu</div>
+<div class="nav on">Day board<b>6</b></div><div class="nav">Attention<b>3</b></div><div class="nav">Clocks<b>5</b></div><div class="nav">Changes<b>4</b></div>
+<div class="eyebrow">Entities</div>
+<div class="nav">Police<b>2</b></div><div class="nav">Forensic lab<b>3</b></div><div class="nav">Prison<b>1</b></div><div class="nav">Prosecution<b>0</b></div><div class="nav">Hospital<b>1</b></div><div class="nav">Process service<b>2</b></div>
+<div class="eyebrow">Court</div><div class="nav">Patiala House · ASJ-02</div><div class="nav">Saket · ASJ-03</div><div class="nav">Tis Hazari · MM-05</div>
+<div style="margin-top:auto" class="nav">Dark</div></div><div class="sheet">
+<div class="top"><div><div class="mono">SC/212/2024 · FIR 402/24 PS Saket · ASJ-03</div><h1>State v. Aamir Khan <span class="pill wait">Bail</span></h1><div class="sub">Next: 15 Dec 2026 · Bail arguments</div></div><div class="seg"><span class="on">Entities</span><span>Timeline</span><span>Clocks</span><span>Order</span><span>Advocate</span></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div class="cap" style="margin:0">Readiness for 15 Dec · T-7 days</div><div class="legend"><span><span class="m ok"></span> Confirmed</span><span><span class="m wait"></span> Waiting</span><span><span class="m late"></span> Overdue</span><span><span class="m none"></span> No word</span><span><span class="m na"></span> Not needed</span></div></div>
+<div class="grid"><div class="card "><h3>Registry<span class="m ok"></span></h3><div class="who">Reader, ASJ-03</div><div style="margin-top:6px" class="t-ok">Listed 15 Dec</div><div class="asof"><span class="mono">Today 09:10</span><span class="mono">Cause list</span></div></div><div class="card "><h3>Service<span class="m ok"></span></h3><div class="who">Process server</div><div style="margin-top:6px" class="t-ok">Accused served</div><div class="asof"><span class="mono">03 Dec</span><span class="mono">Return filed</span></div></div><div class="card wait"><h3>Police<span class="m wait"></span></h3><div class="who">IO · PS Saket</div><div style="margin-top:6px" class="t-wait">Reply due 13 Dec</div><div class="asof"><span class="mono">Today 09:40</span><span class="mono">Order 07 Dec</span></div></div><div class="card" style="background:transparent;border-style:dashed"><h3 style="color:var(--faint)">Forensic<span class="m na"></span></h3><div class="who">Not in this case</div></div><div class="card "><h3>Prison<span class="m ok"></span></h3><div class="who">Tihar · Jail 4</div><div style="margin-top:6px" class="t-ok">In custody · 361 d</div><div class="asof"><span class="mono">Today 08:00</span><span class="mono">Jail portal</span></div></div><div class="card wait"><h3>Prosecution<span class="m wait"></span></h3><div class="who">APP Court 3</div><div style="margin-top:6px" class="t-wait">Reply not filed</div><div class="asof"><span class="mono">07 Dec</span><span class="mono">Order 07 Dec</span></div></div><div class="card" style="background:transparent;border-style:dashed"><h3 style="color:var(--faint)">Hospital<span class="m na"></span></h3><div class="who">Not in this case</div></div><div class="card "><h3>Defence<span class="m ok"></span></h3><div class="who">Adv. Mehra</div><div style="margin-top:6px" class="t-ok">Present · bail pressed</div><div class="asof"><span class="mono">07 Dec</span><span class="mono">Order sheet</span></div></div><div class="card" style="background:transparent;border-style:dashed"><h3 style="color:var(--faint)">Custodian<span class="m na"></span></h3><div class="who">Not in this case</div></div><div class="card" style="background:transparent;border-style:dashed"><h3 style="color:var(--faint)">Witness<span class="m na"></span></h3><div class="who">None yet</div></div></div><div class="cap">Persons</div>
+<table><tr><th>Person</th><th>Role</th><th>Where</th><th>Last word</th><th>Basis</th></tr>
+<tr><td><b style="font-weight:600">Aamir Khan</b></td><td>Accused</td><td>Tihar · Jail 4</td><td>Today 08:00 <span class="m ok"></span></td><td class="mono">Jail portal</td></tr>
+<tr><td><b style="font-weight:600">SI R. Yadav</b></td><td>IO</td><td>PS Saket</td><td>Never <span class="m none"></span></td><td class="mono">No source</td></tr>
+<tr><td><b style="font-weight:600">Name withheld</b></td><td>Victim (protected)</td><td>—</td><td>—</td><td class="mono">Masked</td></tr></table>
+</div></div></body>
