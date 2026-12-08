@@ -21,6 +21,7 @@ const json = (method, body) => ({
 });
 
 export const api = {
+  courtOverview: (on) => request(`/api/court/overview?on=${on}`),
   day: (on) => request(`/api/diary/day?on=${on}`),
   upcoming: (on) => request(`/api/diary/upcoming?on=${on}&days=7`),
   changes: () => request(`/api/diary/changes?limit=150`),

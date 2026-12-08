@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   Bell,
+  Landmark,
   CalendarDays,
   ChevronDown,
   ChevronRight,
@@ -21,6 +22,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api.js";
 import { countdown, formatDate, groupByCourt, indiaDateKey } from "./model.js";
 import { CaseView } from "./views/CaseView.jsx";
+import { CourtView } from "./views/CourtView.jsx";
 import { HomeView } from "./views/HomeView.jsx";
 import { ChangesView, WeekView } from "./views/Lists.jsx";
 import { Mark, navigate } from "./views/common.jsx";
@@ -45,6 +47,7 @@ function writePref(key, value) {
 function parseRoute(hash) {
   const parts = String(hash || "").replace(/^#\/?/, "").split("/").filter(Boolean);
   if (parts[0] === "c" && parts[1]) return { view: "case", id: parts[1] };
+  if (parts[0] === "court") return { view: "court" };
   if (parts[0] === "week") return { view: "week" };
   if (parts[0] === "changes") return { view: "changes" };
   return { view: "today" };
@@ -116,6 +119,7 @@ export function App() {
           </button>
           <NavLink href="#/" icon={CalendarDays} label="Today" on={route.view === "today"} />
           <NavLink href="#/week" icon={ListChecks} label="This week" count={dueCount} on={route.view === "week"} />
+          <NavLink href="#/court" icon={Landmark} label="Court view" on={route.view === "court"} />
           <NavLink href="#/changes" icon={Bell} label="What changed" count={changeCount} on={route.view === "changes"} />
         </nav>
 
@@ -197,6 +201,8 @@ export function App() {
         </div>
         {route.view === "case" ? (
           <CaseView key={route.id} caseId={route.id} {...shared} />
+        ) : route.view === "court" ? (
+          <CourtView today={today} />
         ) : route.view === "changes" ? (
           <ChangesView {...shared} />
         ) : route.view === "week" ? (

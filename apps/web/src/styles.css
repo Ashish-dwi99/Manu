@@ -3278,3 +3278,38 @@ button.mn-order-card .mn-order-text {
     grid-column: 1 / 3;
   }
 }
+
+/* Court view */
+.mn-demo-note { margin: 0 0 16px; padding: 8px 12px; border-radius: 10px; background: var(--amber-soft); color: var(--amber); font-size: 13px; }
+.mn-court-summary { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 20px; }
+.mn-state-count { min-width: 92px; padding: 10px 14px; border-radius: 12px; display: flex; flex-direction: column; gap: 2px; background: var(--accent-soft); }
+.mn-state-count strong { font-size: 22px; }
+.mn-state-count span { font-size: 12px; }
+.mn-state-count.blocked, .mn-state.blocked { background: var(--red-soft); color: var(--red); }
+.mn-state-count.at_risk, .mn-state.at_risk { background: var(--amber-soft); color: var(--amber); }
+.mn-state-count.unknown, .mn-state.unknown { background: var(--accent-soft); color: var(--accent); }
+.mn-state-count.waiting, .mn-state.waiting { background: rgba(120, 120, 120, 0.1); color: inherit; }
+.mn-state-count.ready, .mn-state.ready { background: var(--green-soft); color: var(--green); }
+.mn-state { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+.mn-court-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mn-court-row { border: 1px solid var(--accent-line); border-left-width: 4px; border-radius: 12px; }
+.mn-court-row.blocked { border-left-color: var(--red); }
+.mn-court-row.at_risk { border-left-color: var(--amber); }
+.mn-court-row.unknown { border-left-color: var(--accent); }
+.mn-court-row.ready { border-left-color: var(--green); }
+.mn-court-row.waiting { border-left-color: rgba(120, 120, 120, 0.5); }
+.mn-court-head { display: flex; gap: 16px; width: 100%; padding: 12px 14px; text-align: left; background: none; border: 0; cursor: pointer; color: inherit; font: inherit; align-items: flex-start; }
+.mn-court-time { display: flex; flex-direction: column; min-width: 64px; }
+.mn-court-verdict { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-left: auto; }
+.mn-entity-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.mn-court-detail { padding: 4px 16px 16px; border-top: 1px solid var(--accent-line); }
+.mn-court-detail h3 { font-size: 13px; margin: 16px 0 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+.mn-court-flags { margin: 12px 0 0; padding-left: 18px; color: var(--amber); font-size: 13px; }
+.mn-court-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.mn-court-table th { text-align: left; font-weight: 500; font-size: 12px; padding: 4px 8px 4px 0; opacity: 0.7; }
+.mn-court-table td { padding: 8px 8px 8px 0; vertical-align: top; border-top: 1px solid var(--accent-soft); }
+.mn-court-table small.block, .mn-court-events small.block { display: block; opacity: 0.75; }
+.mn-court-events { list-style: none; margin: 0; padding: 0; font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
+.mn-court-events li { display: flex; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.mn-clock { display: flex; gap: 12px; padding: 10px 0; align-items: flex-start; }
+@media (max-width: 720px) { .mn-court-head { flex-direction: column; } .mn-court-verdict { align-items: flex-start; margin-left: 0; } .mn-court-table th:last-child, .mn-court-table td:last-child { display: none; } }
